@@ -15,4 +15,9 @@ public interface IAgenceService {
     Agence modifyAgence(Agence entity);
 
     void removeAgence(Long id);
+
+    // ===== Atelier Keywords =====
+    List<Agence> retrieveAgencesByVille(String ville);
+
+    List<Agence> retrieveAgencesByNomEndingWith(String suffixe);
 }

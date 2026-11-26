@@ -1,5 +1,7 @@
 package tn.esprit.raghd_selmi_4act.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.raghd_selmi_4act.entities.Maintenance;
@@ -46,5 +48,15 @@ public class MaintenanceRestController {
     public Maintenance modifyMaintenance(@RequestBody Maintenance c) {
         Maintenance maintenance = maintenanceService.modifyMaintenance(c);
         return maintenance;
+    }
+
+    // ===== Atelier Keywords =====
+
+    // 16. http://localhost:8090/autoloc/maintenance/retrieve-by-date-fin-between?debut=2026-01-01&fin=2026-12-31
+    @GetMapping("/retrieve-by-date-fin-between")
+    public List<Maintenance> getMaintenancesByDateFinBetween(
+            @RequestParam("debut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @RequestParam("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.retrieveMaintenancesByDateFinBetween(debut, fin);
     }
 }

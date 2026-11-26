@@ -1,5 +1,7 @@
 package tn.esprit.raghd_selmi_4act.controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.raghd_selmi_4act.entities.Reservation;
@@ -12,7 +14,7 @@ import java.util.List;
 @RequestMapping("/reservation")
 public class ReservationRestController {
 
-    private IReservationService reservationService;
+    private final IReservationService reservationService;
 
     // http://localhost:8090/autoloc/reservation/retrieve-all-reservations
     @GetMapping("/retrieve-all-reservations")
@@ -46,5 +48,21 @@ public class ReservationRestController {
     public Reservation modifyReservation(@RequestBody Reservation c) {
         Reservation reservation = reservationService.modifyReservation(c);
         return reservation;
+    }
+
+    // ===== Atelier Keywords =====
+
+    // 14. http://localhost:8090/autoloc/reservation/retrieve-by-date-debut-after?date=2026-06-01
+    @GetMapping("/retrieve-by-date-debut-after")
+    public List<Reservation> getReservationsByDateDebutAfter(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.retrieveReservationsByDateDebutAfter(date);
+    }
+
+    // 15. http://localhost:8090/autoloc/reservation/retrieve-by-date-fin-before?date=2026-06-01
+    @GetMapping("/retrieve-by-date-fin-before")
+    public List<Reservation> getReservationsByDateFinBefore(
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.retrieveReservationsByDateFinBefore(date);
     }
 }

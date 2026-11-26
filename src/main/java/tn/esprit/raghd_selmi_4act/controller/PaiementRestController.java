@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/paiement")
 public class PaiementRestController {
 
-    private IPaiementService paiementService;
+    private final IPaiementService paiementService;
 
     // http://localhost:8090/autoloc/paiement/retrieve-all-paiements
     @GetMapping("/retrieve-all-paiements")

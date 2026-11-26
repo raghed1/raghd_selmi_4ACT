@@ -1,5 +1,6 @@
 package tn.esprit.raghd_selmi_4act.service.impl;
 
+import java.time.LocalDate;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -40,5 +41,16 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public void removeReservation(Long id) {
         repository.deleteById(id);
+    }
+
+    // ===== Atelier Keywords =====
+    @Override
+    public List<Reservation> retrieveReservationsByDateDebutAfter(LocalDate date) {
+        return repository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> retrieveReservationsByDateFinBefore(LocalDate date) {
+        return repository.findByDateFinBefore(date);
     }
 }

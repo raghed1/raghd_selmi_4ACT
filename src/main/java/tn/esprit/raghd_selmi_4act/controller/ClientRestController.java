@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/client")
 public class ClientRestController {
 
-    private IClientService clientService;
+    private final IClientService clientService;
 
     // http://localhost:8090/autoloc/client/retrieve-all-clients
     @GetMapping("/retrieve-all-clients")

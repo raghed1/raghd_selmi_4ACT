@@ -1,5 +1,8 @@
 package tn.esprit.raghd_selmi_4act.service.impl;
 
+import tn.esprit.raghd_selmi_4act.entities.StatutVehicule;
+import tn.esprit.raghd_selmi_4act.entities.CategorieVehicule;
+import java.math.BigDecimal;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -40,5 +43,71 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public void removeVehicule(Long id) {
         repository.deleteById(id);
+    }
+
+    // ===== Atelier Keywords =====
+    @Override
+    public List<Vehicule> retrieveVehiculesByMarque(String marque) {
+        return repository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByCategorie(CategorieVehicule categorie) {
+        return repository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByStatut(StatutVehicule statut) {
+        return repository.findByStatut(statut);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByMarqueContaining(String chaine) {
+        return repository.findByMarqueContaining(chaine);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByModeleStartingWith(String prefixe) {
+        return repository.findByModeleStartingWith(prefixe);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByTarifGreaterThan(BigDecimal tarif) {
+        return repository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByTarifLessThan(BigDecimal tarif) {
+        return repository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByTarifGreaterThanEqual(BigDecimal tarif) {
+        return repository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByMarqueAndStatut(String marque, StatutVehicule statut) {
+        return repository.findByMarqueAndStatut(marque, statut);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByCategorieOrCategorie(CategorieVehicule c1, CategorieVehicule c2) {
+        return repository.findByCategorieOrCategorie(c1, c2);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByMarqueAndTarifLessThan(String marque, BigDecimal tarif) {
+        return repository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    @Override
+    public List<Vehicule> retrieveVehiculesByStatutOrderByTarifAsc(StatutVehicule statut) {
+        return repository.findByStatutOrderByTarifJournalierAsc(statut);
+    }
+
+    @Override
+    public List<Vehicule> retrieveAllVehiculesOrderByTarifDesc() {
+        return repository.findAllByOrderByTarifJournalierDesc();
     }
 }

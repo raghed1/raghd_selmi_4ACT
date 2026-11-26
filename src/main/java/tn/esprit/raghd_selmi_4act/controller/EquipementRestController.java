@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/equipement")
 public class EquipementRestController {
 
-    private IEquipementService equipementService;
+    private final IEquipementService equipementService;
 
     // http://localhost:8090/autoloc/equipement/retrieve-all-equipements
     @GetMapping("/retrieve-all-equipements")

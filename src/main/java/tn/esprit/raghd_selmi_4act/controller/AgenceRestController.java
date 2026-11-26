@@ -47,4 +47,18 @@ public class AgenceRestController {
         Agence agence = agenceService.modifyAgence(c);
         return agence;
     }
+
+    // ===== Atelier Keywords =====
+
+    // 4. http://localhost:8090/autoloc/agence/retrieve-by-ville/Tunis
+    @GetMapping("/retrieve-by-ville/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable("ville") String ville) {
+        return agenceService.retrieveAgencesByVille(ville);
+    }
+
+    // 7. http://localhost:8090/autoloc/agence/retrieve-by-nom-ending-with/Centre
+    @GetMapping("/retrieve-by-nom-ending-with/{suffixe}")
+    public List<Agence> getAgencesByNomEndingWith(@PathVariable("suffixe") String suffixe) {
+        return agenceService.retrieveAgencesByNomEndingWith(suffixe);
+    }
 }

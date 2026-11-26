@@ -41,4 +41,15 @@ public class AgenceServiceImpl implements IAgenceService {
     public void removeAgence(Long id) {
         repository.deleteById(id);
     }
+
+    // ===== Atelier Keywords =====
+    @Override
+    public List<Agence> retrieveAgencesByVille(String ville) {
+        return repository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> retrieveAgencesByNomEndingWith(String suffixe) {
+        return repository.findByNomEndingWith(suffixe);
+    }
 }
